@@ -874,7 +874,7 @@
       ],
       "title": "Cam-Time per Day (trailing 24h)",
       "type": "timeseries",
-      "description": "Camera person-time accrued per day (delta of the cumulative total). Participant-time, not wall-clock; auto-scales (min/hours)."
+      "description": "Camera person-time accrued per day (delta of the cumulative total). Participant-time, not wall-clock; auto-scales (min/hours). Counted when calls end."
     }
   ],
   "refresh": "5m",
