@@ -215,7 +215,9 @@
           "expr": "sum(livekit_room_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"})",
           "legendFormat": "",
           "refId": "A",
-          "format": "time_series"
+          "format": "time_series",
+          "instant": true,
+          "range": false
         }
       ],
       "options": {
@@ -227,7 +229,7 @@
           "values": false
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto"
       },
@@ -287,7 +289,9 @@
           "expr": "sum(livekit_participant_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"})",
           "legendFormat": "",
           "refId": "A",
-          "format": "time_series"
+          "format": "time_series",
+          "instant": true,
+          "range": false
         }
       ],
       "options": {
@@ -299,7 +303,7 @@
           "values": false
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto"
       },
@@ -359,7 +363,9 @@
           "expr": "sum(livekit_track_published_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}) or (0 * sum(livekit_room_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}))",
           "legendFormat": "",
           "refId": "A",
-          "format": "time_series"
+          "format": "time_series",
+          "instant": true,
+          "range": false
         }
       ],
       "options": {
@@ -371,7 +377,7 @@
           "values": false
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto"
       },
@@ -431,7 +437,9 @@
           "expr": "sum(livekit_track_subscribed_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}) or (0 * sum(livekit_room_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}))",
           "legendFormat": "",
           "refId": "A",
-          "format": "time_series"
+          "format": "time_series",
+          "instant": true,
+          "range": false
         }
       ],
       "options": {
@@ -443,7 +451,7 @@
           "values": false
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto"
       },
@@ -685,7 +693,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(sum by (le) (increase(livekit_room_duration_seconds_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"10|10[.]0|60|60[.]0|300|300[.]0|600|600[.]0|1800|1800[.]0|3600|3600[.]0|7200|7200[.]0|18000|18000[.]0|[+]Inf\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
+          "expr": "sum by (le) (label_replace(increase(livekit_room_duration_seconds_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"10|10[.]0|60|60[.]0|300|300[.]0|600|600[.]0|1800|1800[.]0|3600|3600[.]0|7200|7200[.]0|18000|18000[.]0|[+]Inf\"}[$__range]), \"le\", \"$1\", \"le\", \"(.+)[.]0\"))",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
@@ -1464,7 +1472,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(sum by (le) (increase(livekit_rtt_ms_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
+          "expr": "sum by (le) (label_replace(increase(livekit_rtt_ms_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range]), \"le\", \"$1\", \"le\", \"(.+)[.]0\"))",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
@@ -1732,7 +1740,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(sum by (le) (increase(livekit_jitter_us_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
+          "expr": "sum by (le) (label_replace(increase(livekit_jitter_us_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range]), \"le\", \"$1\", \"le\", \"(.+)[.]0\"))",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
@@ -1981,7 +1989,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(sum by (le) (increase(livekit_packet_loss_percent_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
+          "expr": "sum by (le) (label_replace(increase(livekit_packet_loss_percent_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range]), \"le\", \"$1\", \"le\", \"(.+)[.]0\"))",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
@@ -2249,7 +2257,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(sum by (le) (increase(livekit_quality_score_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
+          "expr": "sum by (le) (label_replace(increase(livekit_quality_score_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}[$__range]), \"le\", \"$1\", \"le\", \"(.+)[.]0\"))",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
@@ -2898,7 +2906,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "label_replace(sum by (le) (increase(livekit_session_start_time_ms_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"100|100[.]0|193.06977288832502|517.9474679231213|1000.0000000000002|1930.6977288832509|5179.474679231214|[+]Inf\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
+          "expr": "sum by (le) (label_replace(increase(livekit_session_start_time_ms_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"100|100[.]0|193.06977288832502|517.9474679231213|1000.0000000000002|1930.6977288832509|5179.474679231214|[+]Inf\"}[$__range]), \"le\", \"$1\", \"le\", \"(.+)[.]0\"))",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
