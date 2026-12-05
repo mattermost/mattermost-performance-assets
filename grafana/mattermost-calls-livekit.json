@@ -1,7 +1,7 @@
 {
   "title": "Mattermost Calls LiveKit (Prometheus)",
   "uid": "calls-livekit-prometheus",
-  "description": "LiveKit server metrics for Mattermost Calls v2: usage, media transport health, joins, and server internals. Requires LiveKit's Prometheus endpoint (prometheus.port in livekit.yaml) scraped with a namespace label.",
+  "description": "LiveKit server metrics for Mattermost Calls v2: usage, media transport health, joins, and server internals. Requires LiveKit's Prometheus endpoint (prometheus.port in livekit.yaml) scraped with a namespace label. Set the Prometheus datasource scrape interval to match the LiveKit scrape interval (e.g. 60s if scraped every minute), otherwise short-range panels can show no data.",
   "tags": [
     "mattermost",
     "calls",
@@ -212,7 +212,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(livekit_room_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}) or vector(0)",
+          "expr": "sum(livekit_room_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"})",
           "legendFormat": "",
           "refId": "A",
           "format": "time_series"
@@ -284,7 +284,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(livekit_participant_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}) or vector(0)",
+          "expr": "sum(livekit_participant_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"})",
           "legendFormat": "",
           "refId": "A",
           "format": "time_series"
@@ -339,7 +339,7 @@
       "type": "stat",
       "id": 4,
       "title": "Published tracks",
-      "description": "Tracks currently published to the SFU (microphones, cameras, screen shares).",
+      "description": "Tracks currently published to the SFU (microphones, cameras, screen shares). Shows no data if the node stops reporting.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -356,7 +356,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(livekit_track_published_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}) or vector(0)",
+          "expr": "sum(livekit_track_published_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}) or (0 * sum(livekit_room_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}))",
           "legendFormat": "",
           "refId": "A",
           "format": "time_series"
@@ -428,7 +428,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(livekit_track_subscribed_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}) or vector(0)",
+          "expr": "sum(livekit_track_subscribed_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}) or (0 * sum(livekit_room_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}))",
           "legendFormat": "",
           "refId": "A",
           "format": "time_series"
@@ -685,7 +685,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (le) (increase(livekit_room_duration_seconds_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"10|60|300|600|1800|3600|7200|18000|[+]Inf\"}[$__range]))",
+          "expr": "label_replace(sum by (le) (increase(livekit_room_duration_seconds_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"10|10[.]0|60|60[.]0|300|300[.]0|600|600[.]0|1800|1800[.]0|3600|3600[.]0|7200|7200[.]0|18000|18000[.]0|[+]Inf\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
@@ -928,10 +928,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "1 - (sum(increase(livekit_packet_loss_percent_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\", le=\"1\"}[$__range])) / sum(increase(livekit_packet_loss_percent_count{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])))",
+          "expr": "1 - (sum(increase(livekit_packet_loss_percent_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\", le=~\"1|1[.]0\"}[$__range])) / sum(increase(livekit_packet_loss_percent_count{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])))",
           "legendFormat": "",
           "refId": "A",
-          "format": "time_series"
+          "format": "time_series",
+          "instant": true,
+          "range": false
         }
       ],
       "options": {
@@ -943,7 +945,7 @@
           "values": false
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto"
       },
@@ -1009,10 +1011,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "1 - (sum(increase(livekit_rtt_ms_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\", le=\"500\"}[$__range])) / sum(increase(livekit_rtt_ms_count{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])))",
+          "expr": "1 - (sum(increase(livekit_rtt_ms_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\", le=~\"500|500[.]0\"}[$__range])) / sum(increase(livekit_rtt_ms_count{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])))",
           "legendFormat": "",
           "refId": "A",
-          "format": "time_series"
+          "format": "time_series",
+          "instant": true,
+          "range": false
         }
       ],
       "options": {
@@ -1024,7 +1028,7 @@
           "values": false
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto"
       },
@@ -1090,10 +1094,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "1 - (sum(increase(livekit_jitter_us_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\", le=\"30000\"}[$__range])) / sum(increase(livekit_jitter_us_count{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])))",
+          "expr": "1 - (sum(increase(livekit_jitter_us_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\", le=~\"30000|30000[.]0\"}[$__range])) / sum(increase(livekit_jitter_us_count{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])))",
           "legendFormat": "",
           "refId": "A",
-          "format": "time_series"
+          "format": "time_series",
+          "instant": true,
+          "range": false
         }
       ],
       "options": {
@@ -1105,7 +1111,7 @@
           "values": false
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto"
       },
@@ -1153,8 +1159,8 @@
     {
       "type": "stat",
       "id": 14,
-      "title": "Quality scores below 3.5 MOS",
-      "description": "Share of connection-quality evaluations scoring below 3.5 (LiveKit's MOS estimate, 1–4.5).",
+      "title": "Quality scores at or below 3.5 MOS",
+      "description": "Share of connection-quality evaluations scoring at or below 3.5 (LiveKit's MOS estimate, 1–4.5).",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1174,7 +1180,9 @@
           "expr": "sum(increase(livekit_quality_score_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=\"3.5\"}[$__range])) / sum(increase(livekit_quality_score_count{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}[$__range]))",
           "legendFormat": "",
           "refId": "A",
-          "format": "time_series"
+          "format": "time_series",
+          "instant": true,
+          "range": false
         }
       ],
       "options": {
@@ -1186,7 +1194,7 @@
           "values": false
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto"
       },
@@ -1235,7 +1243,7 @@
       "type": "heatmap",
       "id": 15,
       "title": "RTT",
-      "description": "Distribution over time of per-stream samples (~30s each), summed across nodes. Cell colour = number of samples in that time slice and bucket (key below the chart); lighter = more. Filter with the type and direction variables: incoming = client→SFU uplink, outgoing = SFU→client downlink.",
+      "description": "Distribution over time of per-stream samples (~30s each), summed across nodes. Cell colour = increase in samples over a trailing window (the rate interval, which can span several columns) and bucket (key below the chart); lighter = more. Filter with the type and direction variables: incoming = client→SFU uplink, outgoing = SFU→client downlink.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1303,7 +1311,7 @@
       "type": "heatmap",
       "id": 16,
       "title": "Jitter",
-      "description": "Distribution over time of per-stream samples (~30s each), summed across nodes. Cell colour = number of samples in that time slice and bucket (key below the chart); lighter = more. Filter with the type and direction variables: incoming = client→SFU uplink, outgoing = SFU→client downlink.",
+      "description": "Distribution over time of per-stream samples (~30s each), summed across nodes. Cell colour = increase in samples over a trailing window (the rate interval, which can span several columns) and bucket (key below the chart); lighter = more. Filter with the type and direction variables: incoming = client→SFU uplink, outgoing = SFU→client downlink.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1371,7 +1379,7 @@
       "type": "heatmap",
       "id": 17,
       "title": "Packet loss %",
-      "description": "Distribution over time of per-stream samples (~30s each), summed across nodes. Cell colour = number of samples in that time slice and bucket (key below the chart); lighter = more. Filter with the type and direction variables: incoming = client→SFU uplink, outgoing = SFU→client downlink.",
+      "description": "Distribution over time of per-stream samples (~30s each), summed across nodes. Cell colour = increase in samples over a trailing window (the rate interval, which can span several columns) and bucket (key below the chart); lighter = more. Filter with the type and direction variables: incoming = client→SFU uplink, outgoing = SFU→client downlink.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -1456,7 +1464,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (le) (increase(livekit_rtt_ms_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range]))",
+          "expr": "label_replace(sum by (le) (increase(livekit_rtt_ms_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
@@ -1724,7 +1732,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (le) (increase(livekit_jitter_us_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range]))",
+          "expr": "label_replace(sum by (le) (increase(livekit_jitter_us_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
@@ -1973,7 +1981,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (le) (increase(livekit_packet_loss_percent_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range]))",
+          "expr": "label_replace(sum by (le) (increase(livekit_packet_loss_percent_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", type=~\"$type\", direction=~\"$direction\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
@@ -2241,7 +2249,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (le) (increase(livekit_quality_score_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}[$__range]))",
+          "expr": "label_replace(sum by (le) (increase(livekit_quality_score_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
@@ -2509,7 +2517,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=\"0\"}[$__range]))",
+          "expr": "sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"0|0[.]0\"}[$__range]))",
           "legendFormat": "Poor",
           "refId": "A",
           "format": "time_series",
@@ -2521,7 +2529,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=\"1\"}[$__range])) - sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=\"0\"}[$__range]))",
+          "expr": "sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"1|1[.]0\"}[$__range])) - sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"0|0[.]0\"}[$__range]))",
           "legendFormat": "Good",
           "refId": "B",
           "format": "time_series",
@@ -2533,7 +2541,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=\"2\"}[$__range])) - sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=\"1\"}[$__range]))",
+          "expr": "sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"2|2[.]0\"}[$__range])) - sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"1|1[.]0\"}[$__range]))",
           "legendFormat": "Excellent",
           "refId": "C",
           "format": "time_series",
@@ -2545,7 +2553,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(livekit_quality_rating_count{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}[$__range])) - sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=\"2\"}[$__range]))",
+          "expr": "sum(increase(livekit_quality_rating_count{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\"}[$__range])) - sum(increase(livekit_quality_rating_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"2|2[.]0\"}[$__range]))",
           "legendFormat": "Lost",
           "refId": "D",
           "format": "time_series",
@@ -2647,7 +2655,7 @@
       "type": "timeseries",
       "id": 23,
       "title": "Lost packets and retransmission requests",
-      "description": "Per minute, all calls combined. Lost: packets lost. NACK: requests to resend a lost packet. PLI: requests for a new video keyframe, sent when a receiver cannot decode.",
+      "description": "Per minute, all calls combined. Lost: packets lost. NACK: requests to resend a lost packet. PLI: requests for a new video keyframe, sent when a receiver cannot decode. The Media type filter applies to Lost only; NACK and PLI count all media types.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
@@ -2675,7 +2683,7 @@
             "uid": "${datasource}"
           },
           "expr": "sum by (direction) (rate(livekit_nack_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", direction=~\"$direction\"}[$__rate_interval])) * 60",
-          "legendFormat": "NACK {{direction}}",
+          "legendFormat": "NACK {{direction}} (all media)",
           "refId": "B",
           "format": "time_series"
         },
@@ -2685,7 +2693,7 @@
             "uid": "${datasource}"
           },
           "expr": "sum by (direction) (rate(livekit_pli_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", direction=~\"$direction\"}[$__rate_interval])) * 60",
-          "legendFormat": "PLI {{direction}}",
+          "legendFormat": "PLI {{direction}} (all media)",
           "refId": "C",
           "format": "time_series"
         }
@@ -2807,10 +2815,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(livekit_participant_join_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", state=\"rtc_success\"}[$__range])) / (sum(increase(livekit_participant_join_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", state=\"rtc_success\"}[$__range])) + (sum(increase(livekit_participant_join_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", state=\"rtc_failure\"}[$__range])) or vector(0)))",
+          "expr": "((sum(increase(livekit_participant_join_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", state=\"rtc_success\"}[$__range])) or vector(0))) / (((sum(increase(livekit_participant_join_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", state=\"rtc_success\"}[$__range])) or vector(0)) + (sum(increase(livekit_participant_join_total{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", state=\"rtc_failure\"}[$__range])) or vector(0))) > 0)",
           "legendFormat": "",
           "refId": "A",
-          "format": "time_series"
+          "format": "time_series",
+          "instant": true,
+          "range": false
         }
       ],
       "options": {
@@ -2822,7 +2832,7 @@
           "values": false
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto"
       },
@@ -2888,7 +2898,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (le) (increase(livekit_session_start_time_ms_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"100|193.06977288832502|517.9474679231213|1000.0000000000002|1930.6977288832509|5179.474679231214|[+]Inf\"}[$__range]))",
+          "expr": "label_replace(sum by (le) (increase(livekit_session_start_time_ms_bucket{namespace=\"$namespace\", job=~\"$job\", node_id=~\"$node\", le=~\"100|100[.]0|193.06977288832502|517.9474679231213|1000.0000000000002|1930.6977288832509|5179.474679231214|[+]Inf\"}[$__range])), \"le\", \"$1\", \"le\", \"(.+)[.]0\")",
           "legendFormat": "{{le}}",
           "refId": "A",
           "format": "heatmap",
