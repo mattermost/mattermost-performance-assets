@@ -1,7 +1,7 @@
 {
-  "title": "Mattermost Calls LiveKit Media Health (Prometheus)",
+  "title": "Mattermost Calls LiveKit (Prometheus)",
   "uid": "calls-livekit-prometheus",
-  "description": "LiveKit server usage and media transport health for Mattermost Calls v2. Requires LiveKit's Prometheus endpoint (prometheus.port in livekit.yaml) scraped with a namespace label.",
+  "description": "LiveKit server metrics for Mattermost Calls v2: usage, media transport health, joins, and server internals. Requires LiveKit's Prometheus endpoint (prometheus.port in livekit.yaml) scraped with a namespace label.",
   "tags": [
     "mattermost",
     "calls",
