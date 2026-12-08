@@ -1521,7 +1521,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "green"
+                  "fixedColor": "semi-dark-green"
                 }
               }
             ]
@@ -1540,7 +1540,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "blue"
+                  "fixedColor": "semi-dark-green"
                 }
               }
             ]
@@ -1559,7 +1559,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "yellow"
+                  "fixedColor": "semi-dark-yellow"
                 }
               }
             ]
@@ -1578,7 +1578,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "purple"
+                  "fixedColor": "semi-dark-yellow"
                 }
               }
             ]
@@ -1597,7 +1597,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-blue"
+                  "fixedColor": "semi-dark-yellow"
                 }
               }
             ]
@@ -1616,7 +1616,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "dark-green"
+                  "fixedColor": "semi-dark-orange"
                 }
               }
             ]
@@ -1635,7 +1635,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-yellow"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -1654,7 +1654,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-purple"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -1673,7 +1673,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "dark-blue"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -1692,7 +1692,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-green"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -1711,7 +1711,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "dark-yellow"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -1789,7 +1789,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "green"
+                  "fixedColor": "semi-dark-green"
                 }
               }
             ]
@@ -1808,7 +1808,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "blue"
+                  "fixedColor": "semi-dark-green"
                 }
               }
             ]
@@ -1827,7 +1827,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "yellow"
+                  "fixedColor": "semi-dark-yellow"
                 }
               }
             ]
@@ -1846,7 +1846,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "purple"
+                  "fixedColor": "semi-dark-orange"
                 }
               }
             ]
@@ -1865,7 +1865,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-blue"
+                  "fixedColor": "semi-dark-orange"
                 }
               }
             ]
@@ -1884,7 +1884,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "dark-green"
+                  "fixedColor": "semi-dark-orange"
                 }
               }
             ]
@@ -1903,7 +1903,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-yellow"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -1922,7 +1922,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-purple"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -1941,7 +1941,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "dark-blue"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -1960,7 +1960,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-green"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -2038,7 +2038,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "green"
+                  "fixedColor": "semi-dark-green"
                 }
               }
             ]
@@ -2057,7 +2057,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "blue"
+                  "fixedColor": "semi-dark-green"
                 }
               }
             ]
@@ -2076,7 +2076,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "yellow"
+                  "fixedColor": "semi-dark-yellow"
                 }
               }
             ]
@@ -2095,7 +2095,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "purple"
+                  "fixedColor": "semi-dark-yellow"
                 }
               }
             ]
@@ -2114,7 +2114,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-blue"
+                  "fixedColor": "semi-dark-yellow"
                 }
               }
             ]
@@ -2133,7 +2133,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "dark-green"
+                  "fixedColor": "semi-dark-yellow"
                 }
               }
             ]
@@ -2152,7 +2152,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-yellow"
+                  "fixedColor": "semi-dark-orange"
                 }
               }
             ]
@@ -2171,7 +2171,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-purple"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -2190,7 +2190,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "dark-blue"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -2209,7 +2209,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-green"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
@@ -2228,7 +2228,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "dark-yellow"
+                  "fixedColor": "semi-dark-red"
                 }
               }
             ]
