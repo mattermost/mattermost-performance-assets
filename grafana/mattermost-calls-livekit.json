@@ -742,7 +742,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "green"
+                  "fixedColor": "#a6d0f5"
                 }
               }
             ]
@@ -761,7 +761,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "blue"
+                  "fixedColor": "#95c2ed"
                 }
               }
             ]
@@ -780,7 +780,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "yellow"
+                  "fixedColor": "#83b4e5"
                 }
               }
             ]
@@ -799,7 +799,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "purple"
+                  "fixedColor": "#72a5dd"
                 }
               }
             ]
@@ -818,7 +818,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-blue"
+                  "fixedColor": "#6097d5"
                 }
               }
             ]
@@ -837,7 +837,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "dark-green"
+                  "fixedColor": "#4f89cd"
                 }
               }
             ]
@@ -856,7 +856,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-yellow"
+                  "fixedColor": "#3e7ac5"
                 }
               }
             ]
@@ -875,7 +875,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "light-purple"
+                  "fixedColor": "#2c6cbd"
                 }
               }
             ]
@@ -894,7 +894,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "dark-blue"
+                  "fixedColor": "#1b5eb5"
                 }
               }
             ]
